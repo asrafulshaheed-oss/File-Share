@@ -1,0 +1,67 @@
+read the README.md , then analyze the whole directory here.
+
+
+first , let's talk about rules
+
+you can't go outside of this directory , all your work , files, temp files , test , everything will be only here
+but you can only go outside of this directory only for analyzing purpose or looking purpose
+
+you can copy any files or folder to here only if you want without harming original
+you can do online deep research about anything
+you can download anyfiles or tools for the projects only in this directory for your projects
+
+You need to update progress of your work every 5 minutes in progress folder (create folder if not there )
+now why ? because I can shift the whole project to another ai agent to do rest of the work
+so all technichal details , all success and fails , what need to upgrage , what need to do , what need to test next should be there
+wait , remember you need to do it at least every 5 minutes
+
+You have to use advanced algorithm , advanced coding , time complexity concepts, competitive programming for fastest execution of the code.
+also it will be parallel , not linear without causing hang or system freeze , you can use space complexity too .
+  use advanced programming , advanced coding , competitive programming , use time and space complexity concepts ,
+  use advanced network system  and advanced connections concepts etc
+you can do online deep research about everything .
+
+and yes it is cross platform : android , ios , windows , any linux distros , mac etc
+
+
+what you need to do ?
+make a safe-mesenger.py
+that will support both cli and gui in browser
+
+basically file-share.py only can send or recieve any type of  files /folders in any https , http and tcp mode
+remember it should support all type of , all version of connections like https, http , tcp etc . but https is main focus
+
+currently file-share.py don't support messege sharing , and multiple connected to different different device and talking or sharing files among them at same time
+
+so we need to make : safe-mesenger.py ,
+what's the difference between whatsapp , messenger ?
+
+1) safe , end to end , encrypted ( no server , no third options )
+2) any type of, any size of  files and even folders , multiple , single etc suport ( audio , video , zip , text , docs etc  )
+3) encrypted file sharing and also encrypted messeage sharing ( even with quantum computers and advanced ai , none can decrypt any informations what is shared files , text messeges , voice messeages etc )
+4) can send voice messeages too , dictation sytem ( download and use reliable better dictation system from github or any other trusted sources )
+5) video and audio call support ( mic and camera auto detect regardless of any platform , android , ios , mac , windows ,any linux distros )
+6) You can take help from /home/boss/Shared/All-Projects/Github_Projects/File-Msg-Share/encrypt.sh , as it is for encryption and decryptions ( encrypt and decrypt messeages , files or any informations so no hacker know what's going on )
+7) should be premium , cool , awesome look , gui is in default browser on  devices , it is just a python files
+8) instead of putting dictation , camera ,audio or video calls, mic detection and using python files , you can  make them seperate , when using safe-mesenger.py , it will use dictaion.py , camera.py ,audio or video calls.py , mic.py if user use this ,( those file need to be kept in same directory or user manually edit where those file is kept ), if mic or camera or dictation.py missing , safe-messenger just not stop , it will work on available features
+9) file sharing rules should be followed , but any one can send any text and voice messeages , request audio or video calls
+10) gui is easy to change user to chat of file share with another . cli we need to use commands
+
+make README2.md for new safe-mesenger.py , all its features should be included and also add show options or help to see all cli command to use but gui it will be interactive and similar to whatsapp and messenger
+
+
+
+
+
+
+
+
+
+It will be super fast, work in parallel
+It will send and recieve any type of , any size of files , folders , multiple files or folders ( folders can contain many folders and files , also those folders can contains many files and folders , loop ) super effectively , super efficiently , superfastly .
+
+also it should work on hidden files and hidden folders too , both in linux , mac and windows
+
+quality of original files or folders will not drop or original files remain unchanged even after thousands time sending and recieving or any sudden connection lost for 2-3 seconds or even more like 5 minutes , by default if connection lost it will not give up untill 5 minute no connection or usermanually stop
+It can be any files , music , audio, video , zip , text whatever , it will just send
+before giving me final one , double check for any bugs or any possible issues.

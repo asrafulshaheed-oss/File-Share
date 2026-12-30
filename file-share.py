@@ -931,7 +931,7 @@ class SockConn(object):
                 try:
                     if self.is_ssl:
                         with self.io:
-                            n = self.sock.send(view[:262144])
+                            n = self.sock.send(view[:RECV_SIZE])
                     else:
                         n = self.sock.send(view[:RECV_SIZE])
                     if n:

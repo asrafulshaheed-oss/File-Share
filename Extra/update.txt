@@ -1,0 +1,31 @@
+https://huggingface.co/TelegramMessenger/TinyASR
+
+for help: https://github.com/dkaraush/tinyasr.git
+
+you need to take backup that you are gonna change and implement the speech to text system .
+
+first analyze the whole directory , and understand the project , read instructions.txt and README.md and README2.md and work on ,
+
+Project upgrade :
+also improve , performance , boost speed , use advanced programming, competetive programming , use time complexity and space complexity concepts , use advanced networking system for better and smooth networking ,
+overall upgrade it , make it super smooth over any type of networking ( https, http , tcp)
+
+also test it ,  https://xxxxxxxxxxxxxxxxxxxx.net and also http and tcp connections.
+
+it need to super fast and smooth with zero bugs
+
+so test everything , double check everything and fix all issues before final .
+
+same for all the features this project has . all features should be upgraded also improve , performance , boost speed , use advanced programming, competetive programming , use time complexity and space complexity concepts , use advanced networking system for better and smooth networking ,
+overall upgrade it , make it super smooth over any type of networking ( https, http , tcp)
+
+also test it ,  https://xxxxxxxxxxxxxxxxxxxx.net and also http and tcp connections.
+
+it need to super fast and smooth with zero bugs
+
+so test everything , double check everything and fix all issues before final .
+
+
+when you are done , create folder name Extra  , where you should move  instructions.txt and update.txt
+ask user permissions to update github repo in both boss-defender and asrafulshaheed-oss
+while updating replace :  https://xxxxxxxxxxxxxxxxxxxx.net    to https://xxxxxxxxxxxxxxxxxxxx.net of update.txt file.
