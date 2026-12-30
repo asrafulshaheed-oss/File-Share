@@ -2,15 +2,16 @@
 
 # 💬 SafeMessenger
 
-**Private, serverless, end-to-end encrypted messaging — plus resumable file & folder sharing, voice messages, offline dictation, and audio/video calls.**
+**Private, serverless, end-to-end encrypted messaging — plus resumable file & folder sharing, voice messages, offline dictation, and audio/video calls. Python for desktop, dedicated native APK for Android.**
 
 [![Python](https://img.shields.io/badge/Python-3.6%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#quick-start)
 [![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android%20%7C%20iOS-0ea5e9?style=for-the-badge)](#quick-start)
 [![Crypto](https://img.shields.io/badge/Crypto-X25519%20%2B%20ML--KEM--768%20%2B%20AES--256--GCM-10b981?style=for-the-badge)](#security)
 [![Transports](https://img.shields.io/badge/Transports-TCP%20%7C%20TLS%20%7C%20HTTP%20%7C%20HTTPS%20%7C%20WS%20%7C%20WSS%20%7C%20Poll-8b5cf6?style=for-the-badge)](#connections)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20required-f59e0b?style=for-the-badge)](#quick-start)
+[![Android APK](https://img.shields.io/badge/Android%20APK-Download-3DDC84?style=for-the-badge&logo=android&logoColor=white)](../../releases/latest)
 
-**One Python file. No account. No central server. No cloud. No telemetry.**
+**Desktop: one Python file · Android: dedicated APK · No account · No central server · No cloud · No telemetry.**
 
 </div>
 
@@ -19,7 +20,9 @@
 
 | 🧩 File | Role |
 |---|---|
-| `safe-mesenger.py` | Main application — GUI + API + CLI + crypto + transfers |
+| `safe-mesenger.py` | Main desktop application — GUI + API + CLI + crypto + transfers |
+| `SafeMessenger-Android.apk` | Dedicated Android app APK — download from [Releases](../../releases/latest) |
+| `android/` | Android app source, Gradle-free build script and guide (`android/README.md`) |
 | `README.md` | This guide |
 | `Extra/README2.md` | FileShare (`file-share.py`) guide |
 | `dictation.py` / `dictaion.py` | Optional local/offline dictation for voice messages |
@@ -35,6 +38,7 @@
 <summary><b>📚 Table of Contents</b> — click to expand</summary>
 
 1. [Quick start](#quick-start)
+- [📱 Android app (dedicated APK)](#android-app)
 2. [Features at a glance](#features)
 3. [How connections work](#connections)
 4. [Security & cryptography](#security)
@@ -110,6 +114,54 @@ python3 safe-mesenger.py --help             # every option and CLI help
 ---
 
 <details>
+<summary><b><a id="android-app"></a>📱 Android app (dedicated APK)</b> — install, features, permissions, build</summary>
+
+**No Python runtime and no Termux required on Android.** Download the latest APK from [GitHub Releases](../../releases/latest) or use [`SafeMessenger-Android.apk`](SafeMessenger-Android.apk).
+
+### Install
+
+```bash
+# over USB / wireless adb (recommended)
+adb install -r -g SafeMessenger-Android.apk
+adb shell am start -n com.safemessenger.app/.MainActivity
+```
+
+Or copy `SafeMessenger-Android.apk` to the phone and allow "Install unknown apps" when prompted.
+
+### Features
+
+- **App id:** `com.safemessenger.app` · **minSdk 26** · **targetSdk 34** · tested on Android 16 (arm64-v8a)
+- **Wire-compatible with `safe-mesenger.py`:** same hybrid X25519 + ML-KEM-768 handshake, Ed25519 identity/signatures, AES-256-GCM / sm-shake frames, and encrypted session protocol.
+- **Native Java core + embedded GUI:** same premium SafeMessenger interface inside a local WebView served by the app's own Java HTTP/SSE server (`127.0.0.1:4455`).
+- **Full messaging:** text chats, delivery/read receipts, typing indicators, offline queue, auto-reconnect dialer, unread counts, safety numbers, verify/block.
+- **File & folder sharing:** resumable parallel transfers, SHA-256 verification, nested/empty folders, unique names (never overwrites), safe paths.
+- **Voice messages:** record with the browser MediaRecorder inside the app, send, receive and play inline. Received media can be saved to public `Downloads/SafeMessenger/` with **Open / save file**.
+- **Audio/video calls:** WebRTC signaling runs inside the encrypted session; calls are gated by the browser WebView media support.
+- **Transports:** outgoing TCP, TLS, WS, WSS, HTTP long-poll; incoming raw TCP and WebSocket upgrade (`tcp://<ip>:4444` or `ws://<ip>:4444`).
+- **Storage:** `Android/data/com.safemessenger.app/files/sm-home` (`identity.json`, `state.json`, `downloads/`, `Voice Messages/`).
+- **Permissions:** microphone and camera are requested at first launch; WebView permission requests are granted for voice messages and calls.
+
+### Known limits
+
+- Local dictation (TinyASR) is not bundled in the Android APK yet (the GUI shows "Dictation module not installed").
+- Incoming direct TLS listener is not enabled in this build (outgoing TLS/WSS works, and incoming TCP/WebSocket works).
+- Call signaling is tested; actual WebRTC media depends on the Android WebView WebRTC stack.
+
+### Build from source
+
+```bash
+cd android
+./build.sh   # JDK 17+, Android SDK platform 36 + build-tools 36.0.0, BouncyCastle bcprov-jdk18on 1.81
+```
+
+See [`android/README.md`](android/README.md) for the full Android notes.
+
+</details>
+
+
+---
+
+<details>
 <summary><b><a id="features"></a>✨ 2. Features at a glance</b> — the full capability matrix</summary>
 
 | Area | Capabilities |
@@ -125,6 +177,7 @@ python3 safe-mesenger.py --help             # every option and CLI help
 | 🖥️ **Browser GUI** | Premium dark WhatsApp/Messenger-style GUI served by the same Python file: sidebar with device card/connect form/conversation list; chat pane with bubbles; attach files/folders; drag-and-drop; voice recording/playback/transcription; right-side security/transfer/connection/module cards; two-step consent modal; safety-number modal; rename modal; call overlay; live SSE updates. |
 | ⌨️ **CLI** | Complete CLI shell for every operation (messages, files/folders, consent, transfers, voice, record, transcribe, calls, safety, verification, blocking, targets, rename). |
 | 🧰 **Offline crypto** | Offline SHENC v2 encryption via `--encrypt/--decrypt`, fully compatible with `encrypt.sh` (SHENC002/SHENC003; decrypts old SHENC001 too). |
+| 📱 **Android app** | Dedicated native APK with pure Java protocol core and embedded GUI — no Python runtime / Termux needed on phone. See [Android app](#android-app). |
 | 🧩 **Optional modules** | Missing/broken `dictation.py`, `dictaion.py`, `mic.py`, `camera.py`, `audio_or_video_calls.py` never crash the app; status is shown by `features`, `status`, the GUI modules card, and `--setup-dictation`. |
 
 </details>

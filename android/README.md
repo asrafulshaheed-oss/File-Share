@@ -2,7 +2,7 @@
 
 Native Android APK for SafeMessenger — **no Python runtime and no Termux required**.
 
-- **App id:** `com.safemessenger.app` · **minSdk 26** · **targetSdk 34** · tested on vivo V2338A (Android 16, arm64-v8a)
+- **App id:** `com.safemessenger.app` · **minSdk 26** · **targetSdk 34** · tested on Android 16 (arm64-v8a)
 - **Protocol:** wire-compatible with `safe-mesenger.py` (hybrid X25519 + ML-KEM-768 handshake, Ed25519 identity/signatures, AES-256-GCM / sm-shake frames) and the same encrypted frame protocol.
 - **UI:** the same premium SafeMessenger browser GUI from the desktop project, embedded in a local WebView served by the app's own Java HTTP/SSE server (`127.0.0.1:4455`).
 - **Backend:** pure Java port of the core protocol + state (no Python): identity/TOFU/pinning, safety number, messaging + delivery/read receipts + typing, resumable parallel file/folder transfers with SHA-256 verification, voice messages (browser MediaRecorder + upload), call signaling (WebRTC media in WebView), reconnect dialer + offline text queue.
