@@ -38,7 +38,7 @@ Optional companion modules (same folder or SAFE_MESSENGER_MODULES path):
     mic.py, camera.py, dictation.py (alias dictaion.py),
     audio_or_video_calls.py
 If any of them is missing, safe-mesenger.py keeps running with all other
-features available. See README2.md for the full guide.
+features available. See README.md for the full guide.
 """
 
 import argparse
