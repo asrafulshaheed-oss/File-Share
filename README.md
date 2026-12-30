@@ -21,13 +21,13 @@
 |---|---|
 | `safe-mesenger.py` | Main application — GUI + API + CLI + crypto + transfers |
 | `README.md` | This guide |
-| `README2.md` | FileShare (`file-share.py`) guide |
+| `Extra/README2.md` | FileShare (`file-share.py`) guide |
 | `dictation.py` / `dictaion.py` | Optional local/offline dictation for voice messages |
 | `mic.py` | Optional local microphone recorder (`record` CLI command) |
 | `camera.py` | Optional local camera snapshot helper |
 | `audio_or_video_calls.py` | Optional audio/video call signaling + ICE config |
 | `encrypt.sh` | Existing SHENC offline encryption reference (compatible) |
-| `Advanced-Connection-System/Tailscale_Connection.md` | Tailscale Funnel guide (also mirrored at `Extra/Tailscale_Connection.md`) |
+| `Tailscale_Connection.md` | Tailscale Funnel guide (also mirrored at `Extra/Tailscale_Connection.md`) |
 
 ---
 
@@ -171,7 +171,7 @@ Failed attempts fall back to the next transport and remember the last working ki
 
 Need a stable `https://…ts.net` address for `file-share.py` even behind CGNAT? Use the full step-by-step guide:
 
-- [`Advanced-Connection-System/Tailscale_Connection.md`](Advanced-Connection-System/Tailscale_Connection.md)
+- [`Tailscale_Connection.md`](Tailscale_Connection.md)
 - [`Extra/Tailscale_Connection.md`](Extra/Tailscale_Connection.md) (identical mirror)
 
 It covers Omarchy/Arch and other OS installs, `tailscale funnel --bg 4444`, reboot/Wi-Fi changes, troubleshooting, and the security warning about exposing the listener publicly.
